@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WealthVista Advisors | Premium Investment Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { overflow-x:hidden; scroll-behavior:smooth; }
+body { font-family:'Inter',sans-serif; background:#0a0a0a; color:#e5e5e5; line-height:1.7; overflow-x:hidden; width:100%; }
+img { max-width:100%; height:auto; display:block; }
+img[src=""], img:not([src]) { opacity:0; }
+
+header {
+  background:rgba(10,10,10,0.98);
+  backdrop-filter:blur(20px);
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  border-bottom:1px solid rgba(212,175,55,0.2);
+  width:100%;
+  transition:all .3s;
+}
+.header-main {
+  max-width:1600px;
+  margin:0 auto;
+  padding:24px 60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+}
+.logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  font-weight:600;
+  color:#d4af37;
+  letter-spacing:1px;
+  position:relative;
+}
+.logo::after {
+  content:'';
+  position:absolute;
+  bottom:2px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,#d4af37,transparent);
+}
+.nav-links {
+  list-style:none;
+  display:flex;
+  gap:50px;
+}
+.nav-links a {
+  color:#b8b8b8;
+  text-decoration:none;
+  font-weight:400;
+  font-size:14px;
+  transition:all .3s;
+  position:relative;
+  letter-spacing:0.5px;
+}
+.nav-links a::before {
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0;
+  height:1px;
+  background:#d4af37;
+  transition:width .3s;
+}
+.nav-links a:hover {
+  color:#d4af37;
+}
+.nav-links a:hover::before {
+  width:100%;
+}
+.btn-primary {
+  padding:12px 32px;
+  background:transparent;
+  color:#d4af37;
+  border:1px solid rgba(212,175,55,0.5);
+  font-weight:500;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .3s;
+  display:inline-block;
+  font-size:13px;
+  letter-spacing:1px;
+  font-family:'Inter',sans-serif;
+}
+.btn-primary:hover {
+  background:rgba(212,175,55,0.1);
+  border-color:#d4af37;
+}
+.mobile-menu-toggle {
+  display:none;
+  flex-direction:column;
+  gap:4px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  padding:5px;
+}
+.mobile-menu-toggle span {
+  width:24px;
+  height:1px;
+  background:#d4af37;
+  transition:.3s;
+}
+
+.hero {
+  margin-top:80px;
+  padding:0;
+  position:relative;
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  background:#0a0a0a;
+  overflow:hidden;
+}
+.hero-background {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=80") center/cover no-repeat;
+  opacity:0.15;
+  z-index:0;
+}
+.hero-overlay {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.85) 100%);
+  z-index:1;
+}
+.hero-container {
+  max-width:1600px;
+  margin:0 auto;
+  padding:120px 60px;
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:100px;
+  align-items:center;
+}
+.hero-content {
+  position:relative;
+}
+.hero-badge {
+  display:inline-block;
+  padding:6px 20px;
+  background:rgba(212,175,55,0.15);
+  border:1px solid rgba(212,175,55,0.3);
+  border-radius:50px;
+  font-size:11px;
+  font-weight:500;
+  margin-bottom:40px;
+  color:#d4af37;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hero-content h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:76px;
+  font-weight:600;
+  margin-bottom:35px;
+  line-height:1.1;
+  color:#ffffff;
+  letter-spacing:-2px;
+}
+.hero-content h1 .highlight {
+  color:#d4af37;
+  font-style:italic;
+  position:relative;
+}
+.hero-content p {
+  font-size:20px;
+  margin-bottom:50px;
+  color:#b8b8b8;
+  line-height:1.9;
+  max-width:650px;
+  font-weight:300;
+}
+.hero-stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:50px;
+  margin-top:60px;
+  padding-top:50px;
+  border-top:1px solid rgba(212,175,55,0.2);
+}
+.hero-stat {
+  text-align:left;
+}
+.hero-stat-number {
+  font-size:52px;
+  font-weight:600;
+  color:#d4af37;
+  font-family:'Cormorant Garamond',serif;
+  line-height:1;
+  margin-bottom:8px;
+}
+.hero-stat-label {
+  font-size:12px;
+  color:#808080;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:400;
+}
+.hero-visual {
+  position:relative;
+  height:600px;
+}
+.hero-image-main {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:8px;
+  border:1px solid rgba(212,175,55,0.2);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+
+.services {
+  padding:150px 60px;
+  background:#111111;
+  position:relative;
+}
+.services-container {
+  max-width:1600px;
+  margin:0 auto;
+}
+.services-header {
+  text-align:center;
+  margin-bottom:100px;
+  position:relative;
+}
+.services-header::after {
+  content:'';
+  position:absolute;
+  bottom:-30px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100px;
+  height:2px;
+  background:linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+.services-header h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:25px;
+  letter-spacing:-1px;
+}
+.services-header h2 .accent {
+  color:#d4af37;
+  font-style:italic;
+}
+.services-header p {
+  font-size:18px;
+  color:#808080;
+  max-width:700px;
+  margin:0 auto;
+  font-weight:300;
+  line-height:1.8;
+}
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:40px;
+}
+.service-card {
+  background:rgba(212,175,55,0.03);
+  border:1px solid rgba(212,175,55,0.1);
+  border-radius:12px;
+  padding:50px 40px;
+  transition:all .5s;
+  position:relative;
+  overflow:hidden;
+}
+.service-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80") center/cover no-repeat;
+  opacity:0;
+  transition:opacity .5s;
+  z-index:0;
+}
+.service-card:hover::before {
+  opacity:0.05;
+}
+.service-card::after {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:3px;
+  height:0;
+  background:#d4af37;
+  transition:height .5s;
+  z-index:1;
+}
+.service-card:hover {
+  border-color:rgba(212,175,55,0.3);
+  transform:translateY(-10px);
+  background:rgba(212,175,55,0.06);
+  box-shadow:0 20px 60px rgba(212,175,55,0.15);
+}
+.service-card:hover::after {
+  height:100%;
+}
+.service-card-content {
+  position:relative;
+  z-index:2;
+}
+.service-icon {
+  width:70px;
+  height:70px;
+  background:rgba(212,175,55,0.1);
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  margin-bottom:30px;
+  transition:all .5s;
+}
+.service-card:hover .service-icon {
+  background:rgba(212,175,55,0.2);
+  border-color:rgba(212,175,55,0.4);
+  transform:scale(1.1);
+}
+.service-card h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:20px;
+  letter-spacing:-0.5px;
+}
+.service-card p {
+  font-size:16px;
+  color:#b8b8b8;
+  line-height:1.8;
+  margin-bottom:30px;
+  font-weight:300;
+}
+.service-features {
+  list-style:none;
+  margin-top:30px;
+}
+.service-features li {
+  font-size:14px;
+  color:#808080;
+  margin-bottom:12px;
+  padding-left:22px;
+  position:relative;
+  transition:color .3s;
+}
+.service-features li::before {
+  content:'→';
+  position:absolute;
+  left:0;
+  color:#d4af37;
+  font-weight:600;
+}
+.service-card:hover .service-features li {
+  color:#b8b8b8;
+}
+
+.performance {
+  padding:150px 60px;
+  background:#0a0a0a;
+  position:relative;
+}
+.performance-background {
+  position:absolute;
+  top:0;
+  right:0;
+  width:50%;
+  height:100%;
+  background:url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80") center/cover no-repeat;
+  opacity:0.08;
+  z-index:0;
+}
+.performance-container {
+  max-width:1600px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:120px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.performance-content h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:35px;
+  letter-spacing:-1px;
+}
+.performance-content h2 .accent {
+  color:#d4af37;
+  font-style:italic;
+}
+.performance-content p {
+  font-size:18px;
+  color:#b8b8b8;
+  margin-bottom:25px;
+  line-height:1.9;
+  font-weight:300;
+}
+.performance-metrics {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:30px;
+  margin-top:60px;
+}
+.performance-metric {
+  background:rgba(212,175,55,0.05);
+  border:1px solid rgba(212,175,55,0.15);
+  border-radius:12px;
+  padding:35px;
+  text-align:center;
+  transition:all .4s;
+}
+.performance-metric:hover {
+  background:rgba(212,175,55,0.08);
+  border-color:rgba(212,175,55,0.3);
+  transform:translateY(-5px);
+}
+.performance-metric-value {
+  font-size:56px;
+  font-weight:600;
+  color:#d4af37;
+  font-family:'Cormorant Garamond',serif;
+  margin-bottom:10px;
+  line-height:1;
+}
+.performance-metric-label {
+  font-size:12px;
+  color:#808080;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+.performance-visual {
+  position:relative;
+  height:500px;
+  background:rgba(212,175,55,0.05);
+  border:1px solid rgba(212,175,55,0.15);
+  border-radius:12px;
+  padding:50px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-around;
+  gap:20px;
+}
+.chart-bar {
+  flex:1;
+  background:linear-gradient(to top, rgba(212,175,55,0.8), rgba(212,175,55,0.4));
+  border-radius:8px 8px 0 0;
+  min-height:60px;
+  position:relative;
+  transition:all .6s;
+  box-shadow:0 -5px 20px rgba(212,175,55,0.3);
+}
+.chart-bar:hover {
+  opacity:0.9;
+  transform:scaleY(1.05);
+}
+.chart-bar::after {
+  content:attr(data-value);
+  position:absolute;
+  top:-25px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:12px;
+  color:#d4af37;
+  font-weight:600;
+  opacity:0;
+  transition:opacity .3s;
+}
+.chart-bar:hover::after {
+  opacity:1;
+}
+
+.approach {
+  padding:150px 60px;
+  background:#111111;
+  position:relative;
+}
+.approach-container {
+  max-width:1600px;
+  margin:0 auto;
+}
+.approach-header {
+  text-align:center;
+  margin-bottom:100px;
+  position:relative;
+}
+.approach-header::after {
+  content:'';
+  position:absolute;
+  bottom:-30px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100px;
+  height:2px;
+  background:linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+.approach-header h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:25px;
+  letter-spacing:-1px;
+}
+.approach-header h2 .accent {
+  color:#d4af37;
+  font-style:italic;
+}
+.approach-header p {
+  font-size:18px;
+  color:#808080;
+  max-width:700px;
+  margin:0 auto;
+  font-weight:300;
+}
+.approach-steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:40px;
+  position:relative;
+}
+.approach-steps::before {
+  content:'';
+  position:absolute;
+  top:80px;
+  left:0;
+  right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent);
+  z-index:0;
+}
+.approach-step {
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+.approach-number {
+  width:160px;
+  height:160px;
+  background:rgba(212,175,55,0.08);
+  border:2px solid rgba(212,175,55,0.2);
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 35px;
+  position:relative;
+  transition:all .5s;
+}
+.approach-number::before {
+  content:'';
+  position:absolute;
+  inset:-5px;
+  border:2px solid rgba(212,175,55,0.3);
+  border-radius:50%;
+  opacity:0;
+  transition:opacity .5s;
+}
+.approach-step:hover .approach-number {
+  background:rgba(212,175,55,0.15);
+  border-color:rgba(212,175,55,0.4);
+  transform:scale(1.05);
+}
+.approach-step:hover .approach-number::before {
+  opacity:1;
+}
+.approach-number-value {
+  font-size:48px;
+  font-weight:600;
+  color:#d4af37;
+  font-family:'Cormorant Garamond',serif;
+  line-height:1;
+}
+.approach-number-label {
+  font-size:10px;
+  color:#808080;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-top:8px;
+}
+.approach-step h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:15px;
+  letter-spacing:-0.5px;
+}
+.approach-step p {
+  font-size:15px;
+  color:#b8b8b8;
+  line-height:1.8;
+  font-weight:300;
+}
+
+.cta {
+  padding:150px 60px;
+  background:linear-gradient(135deg, rgba(212,175,55,0.1), rgba(212,175,55,0.05));
+  border-top:1px solid rgba(212,175,55,0.2);
+  border-bottom:1px solid rgba(212,175,55,0.2);
+  position:relative;
+}
+.cta-background {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=80") center/cover no-repeat;
+  opacity:0.08;
+  z-index:0;
+}
+.cta-container {
+  max-width:1000px;
+  margin:0 auto;
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+.cta h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:30px;
+  letter-spacing:-1px;
+}
+.cta h2 .accent {
+  color:#d4af37;
+  font-style:italic;
+}
+.cta p {
+  font-size:20px;
+  color:#b8b8b8;
+  margin-bottom:60px;
+  line-height:1.9;
+  font-weight:300;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.cta-form {
+  max-width:800px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+}
+.cta-form input,
+.cta-form select {
+  padding:18px 28px;
+  background:rgba(10,10,10,0.8);
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:8px;
+  font-size:16px;
+  font-family:'Inter',sans-serif;
+  color:#ffffff;
+  transition:all .3s;
+}
+.cta-form input:focus,
+.cta-form select:focus {
+  outline:none;
+  border-color:#d4af37;
+  background:rgba(10,10,10,0.95);
+  box-shadow:0 0 20px rgba(212,175,55,0.2);
+}
+.cta-form textarea {
+  grid-column:span 2;
+  padding:18px 28px;
+  background:rgba(10,10,10,0.8);
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:8px;
+  font-size:16px;
+  font-family:'Inter',sans-serif;
+  min-height:140px;
+  resize:vertical;
+  color:#ffffff;
+  transition:all .3s;
+}
+.cta-form textarea:focus {
+  outline:none;
+  border-color:#d4af37;
+  background:rgba(10,10,10,0.95);
+  box-shadow:0 0 20px rgba(212,175,55,0.2);
+}
+.cta-form ::placeholder {
+  color:#666;
+}
+.cta-form button {
+  grid-column:span 2;
+  padding:20px 50px;
+  background:transparent;
+  color:#d4af37;
+  border:2px solid #d4af37;
+  border-radius:8px;
+  font-weight:500;
+  font-size:16px;
+  cursor:pointer;
+  transition:all .3s;
+  letter-spacing:1px;
+  font-family:'Inter',sans-serif;
+}
+.cta-form button:hover {
+  background:#d4af37;
+  color:#0a0a0a;
+  box-shadow:0 10px 40px rgba(212,175,55,0.3);
+}
+
+footer {
+  background:#0a0a0a;
+  border-top:1px solid rgba(212,175,55,0.1);
+  padding:100px 60px 50px;
+}
+.footer-container {
+  max-width:1600px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:60px;
+  margin-bottom:60px;
+  border-bottom:1px solid rgba(212,175,55,0.1);
+  padding-bottom:60px;
+}
+.footer-section h4 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+  font-weight:600;
+  color:#d4af37;
+  margin-bottom:30px;
+  letter-spacing:0.5px;
+}
+.footer-section p,
+.footer-section a {
+  color:#808080;
+  text-decoration:none;
+  display:block;
+  margin-bottom:15px;
+  font-size:15px;
+  transition:color .3s;
+  font-weight:300;
+}
+.footer-section a:hover {
+  color:#d4af37;
+}
+.footer-bottom {
+  text-align:center;
+  padding-top:50px;
+  color:#4a4a4a;
+  font-size:13px;
+  font-weight:300;
+}
+
+@media (max-width:1200px){
+  .hero-container { gap:60px; }
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .performance-container { gap:60px; }
+  .approach-steps { grid-template-columns:repeat(2,1fr); }
+  .approach-steps::before { display:none; }
+}
+@media (max-width:768px){
+  .header-main { padding:20px 30px; }
+  .logo { font-size:28px; }
+  .nav-links {
+    position:fixed;
+    top:70px;
+    left:-100%;
+    width:100%;
+    background:rgba(10,10,10,0.98);
+    flex-direction:column;
+    padding:30px;
+    gap:25px;
+    transition:left .3s;
+    z-index:999;
+    border-bottom:1px solid rgba(212,175,55,0.2);
+    backdrop-filter:blur(20px);
+  }
+  .nav-links.active { left:0; }
+  .mobile-menu-toggle { display:flex; }
+  .hero { margin-top:70px; }
+  .hero-container { grid-template-columns:1fr; gap:50px; padding:80px 30px; }
+  .hero-content h1 { font-size:48px; }
+  .hero-stats { grid-template-columns:repeat(2,1fr); gap:30px; }
+  .hero-visual { height:400px; }
+  .services, .performance, .approach, .cta { padding:100px 30px; }
+  .services-header h2, .performance-content h2, .approach-header h2, .cta h2 { font-size:48px; }
+  .services-grid { grid-template-columns:1fr; }
+  .performance-container { grid-template-columns:1fr; gap:50px; }
+  .performance-visual { height:300px; padding:30px; }
+  .performance-metrics { grid-template-columns:1fr; }
+  .approach-steps { grid-template-columns:1fr; }
+  .approach-number { width:120px; height:120px; }
+  .approach-number-value { font-size:36px; }
+  .cta-form { grid-template-columns:1fr; }
+  .cta-form textarea, .cta-form button { grid-column:span 1; }
+  .footer-container { grid-template-columns:repeat(2,1fr); gap:40px; }
+  footer { padding:80px 30px 40px; }
+}
+@media (max-width:480px){
+  .hero-content h1 { font-size:36px; }
+  .services-header h2, .performance-content h2, .approach-header h2, .cta h2 { font-size:36px; }
+  .footer-container { grid-template-columns:1fr; }
+  .hero-stats { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-main">
+    <div class="logo">WealthVista</div>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; align-items:center; gap:20px;">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="btn-primary" href="#contact">Schedule Consultation</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-background"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <span class="hero-badge">Premium Wealth Management</span>
+      <h1>Building <span class="highlight">Legacy</span> Wealth</h1>
+      <p>Sophisticated investment strategies tailored for high-net-worth individuals and families. Preserve, grow, and transfer your wealth with confidence through our proven approach.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number">$5B+</div>
+          <div class="hero-stat-label">Assets Under Management</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">15%</div>
+          <div class="hero-stat-label">Average Annual Return</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">500+</div>
+          <div class="hero-stat-label">Client Families</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80" alt="Investment Management" class="hero-image-main">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-container">
+    <div class="services-header">
+      <h2>Investment <span class="accent">Services</span></h2>
+      <p>Comprehensive wealth management solutions for sophisticated investors</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-content">
+          <div class="service-icon">📈</div>
+          <h3>Portfolio Management</h3>
+          <p>Customized investment portfolios designed to meet your specific financial goals and risk tolerance.</p>
+          <ul class="service-features">
+            <li>Asset allocation strategies</li>
+            <li>Risk management</li>
+            <li>Diversification</li>
+            <li>Rebalancing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-content">
+          <div class="service-icon">💎</div>
+          <h3>Alternative Investments</h3>
+          <p>Access to exclusive alternative investment opportunities including private equity and hedge funds.</p>
+          <ul class="service-features">
+            <li>Private equity</li>
+            <li>Hedge funds</li>
+            <li>Real estate investments</li>
+            <li>Commodities</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-content">
+          <div class="service-icon">🏛️</div>
+          <h3>Estate Planning</h3>
+          <p>Comprehensive estate planning to preserve and transfer your wealth efficiently to future generations.</p>
+          <ul class="service-features">
+            <li>Trust services</li>
+            <li>Estate tax planning</li>
+            <li>Legacy planning</li>
+            <li>Charitable giving</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-content">
+          <div class="service-icon">🌍</div>
+          <h3>Global Investments</h3>
+          <p>International investment opportunities to diversify your portfolio across global markets.</p>
+          <ul class="service-features">
+            <li>International equities</li>
+            <li>Emerging markets</li>
+            <li>Currency strategies</li>
+            <li>Global bonds</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-content">
+          <div class="service-icon">📊</div>
+          <h3>Retirement Planning</h3>
+          <p>Strategic retirement planning to ensure financial security and maintain your desired lifestyle.</p>
+          <ul class="service-features">
+            <li>Retirement income planning</li>
+            <li>401(k) optimization</li>
+            <li>IRA strategies</li>
+            <li>Tax-efficient withdrawals</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-content">
+          <div class="service-icon">🎯</div>
+          <h3>Tax Optimization</h3>
+          <p>Advanced tax strategies to minimize tax liability and maximize after-tax returns.</p>
+          <ul class="service-features">
+            <li>Tax-loss harvesting</li>
+            <li>Tax-efficient investing</li>
+            <li>Charitable strategies</li>
+            <li>Tax planning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="performance" id="performance">
+  <div class="performance-background"></div>
+  <div class="performance-container">
+    <div class="performance-content">
+      <h2>Proven <span class="accent">Performance</span></h2>
+      <p>Our disciplined investment approach has consistently delivered superior returns for our clients over the past two decades.</p>
+      <p>We combine rigorous research, risk management, and personalized strategies to achieve your financial objectives.</p>
+      <div class="performance-metrics">
+        <div class="performance-metric">
+          <div class="performance-metric-value">15%</div>
+          <div class="performance-metric-label">Average Annual Return</div>
+        </div>
+        <div class="performance-metric">
+          <div class="performance-metric-value">20+</div>
+          <div class="performance-metric-label">Years Experience</div>
+        </div>
+        <div class="performance-metric">
+          <div class="performance-metric-value">$5B+</div>
+          <div class="performance-metric-label">Assets Managed</div>
+        </div>
+        <div class="performance-metric">
+          <div class="performance-metric-value">500+</div>
+          <div class="performance-metric-label">Client Families</div>
+        </div>
+      </div>
+    </div>
+    <div class="performance-visual">
+      <div class="chart-bar" style="height:60%;" data-value="60%"></div>
+      <div class="chart-bar" style="height:75%;" data-value="75%"></div>
+      <div class="chart-bar" style="height:85%;" data-value="85%"></div>
+      <div class="chart-bar" style="height:90%;" data-value="90%"></div>
+      <div class="chart-bar" style="height:95%;" data-value="95%"></div>
+      <div class="chart-bar" style="height:100%;" data-value="100%"></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="approach-container">
+    <div class="approach-header">
+      <h2>Our Investment <span class="accent">Approach</span></h2>
+      <p>A disciplined methodology for building and preserving wealth</p>
+    </div>
+    <div class="approach-steps">
+      <div class="approach-step">
+        <div class="approach-number">
+          <div class="approach-number-value">1</div>
+          <div class="approach-number-label">Step</div>
+        </div>
+        <h3>Discovery</h3>
+        <p>In-depth consultation to understand your financial goals, risk tolerance, and unique circumstances.</p>
+      </div>
+      <div class="approach-step">
+        <div class="approach-number">
+          <div class="approach-number-value">2</div>
+          <div class="approach-number-label">Step</div>
+        </div>
+        <h3>Strategy</h3>
+        <p>Customized investment strategy aligned with your objectives and time horizon.</p>
+      </div>
+      <div class="approach-step">
+        <div class="approach-number">
+          <div class="approach-number-value">3</div>
+          <div class="approach-number-label">Step</div>
+        </div>
+        <h3>Implementation</h3>
+        <p>Careful execution of your investment plan with ongoing portfolio management.</p>
+      </div>
+      <div class="approach-step">
+        <div class="approach-number">
+          <div class="approach-number-value">4</div>
+          <div class="approach-number-label">Step</div>
+        </div>
+        <h3>Monitoring</h3>
+        <p>Continuous monitoring, rebalancing, and optimization to ensure optimal performance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="cta-background"></div>
+  <div class="cta-container">
+    <h2>Begin Your <span class="accent">Wealth Journey</span></h2>
+    <p>Schedule a private consultation to discuss how we can help you achieve your financial aspirations.</p>
+    <form class="cta-form" onsubmit="event.preventDefault(); alert('Thank you! Our team will contact you shortly to schedule your private consultation.');">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <select required>
+        <option value="">Investment Interest</option>
+        <option>Portfolio Management</option>
+        <option>Alternative Investments</option>
+        <option>Estate Planning</option>
+        <option>Retirement Planning</option>
+        <option>Tax Optimization</option>
+      </select>
+      <textarea placeholder="Tell us about your investment goals..." required></textarea>
+      <button type="submit">Schedule Consultation</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>WealthVista Advisors</h4>
+      <p>Premium investment management for high-net-worth individuals and families. Building legacy wealth since 2004.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Services</h4>
+      <a href="#services">Portfolio Management</a>
+      <a href="#services">Alternative Investments</a>
+      <a href="#services">Estate Planning</a>
+      <a href="#services">Retirement Planning</a>
+    </div>
+    <div class="footer-section">
+      <h4>Company</h4>
+      <a href="#performance">Performance</a>
+      <a href="#approach">Our Approach</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>📧 info@wealthvista.com</p>
+      <p>📞 +1 (555) 789-0123</p>
+      <p>📍 789 Wealth Tower, Financial District</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 WealthVista Advisors. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const toggle=document.getElementById('mobileMenuToggle');
+  const nav=document.getElementById('navLinks');
+  if(toggle && nav){
+    toggle.addEventListener('click',()=>{
+      toggle.classList.toggle('active');
+      nav.classList.toggle('active');
+      document.body.style.overflow=nav.classList.contains('active')?'hidden':'';
+    });
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      toggle.classList.remove('active');
+      nav.classList.remove('active');
+      document.body.style.overflow='';
+    }));
+  }
+  
+  // Header scroll effect
+  let lastScroll=0;
+  const header=document.querySelector('header');
+  window.addEventListener('scroll',()=>{
+    const currentScroll=window.pageYOffset;
+    if(currentScroll>100){
+      header.style.background='rgba(10,10,10,0.98)';
+      header.style.boxShadow='0 2px 20px rgba(0,0,0,0.3)';
+    } else {
+      header.style.background='rgba(10,10,10,0.98)';
+      header.style.boxShadow='none';
+    }
+    lastScroll=currentScroll;
+  });
+  
+  // Animate chart bars on scroll
+  const observerOptions={threshold:0.5};
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const bars=entry.target.querySelectorAll('.chart-bar');
+        bars.forEach((bar,index)=>{
+          const height=bar.style.height;
+          bar.style.height='0';
+          setTimeout(()=>{
+            bar.style.height=height;
+          },index*100);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  },observerOptions);
+  
+  const performanceVisual=document.querySelector('.performance-visual');
+  if(performanceVisual) observer.observe(performanceVisual);
+});
+</script>
+</body>
+</html>
